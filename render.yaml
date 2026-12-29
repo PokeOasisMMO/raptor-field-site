@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: raptor-field-app
+    runtime: node
+    branch: application
+    plan: free
+    region: oregon
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --omit=dev --no-audit --no-fund && node prepare.mjs
+    startCommand: node index.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: raptor-field-data
+          property: connectionString
+databases:
+  - name: raptor-field-data
+    postgresMajorVersion: "17"
+    plan: free
+    region: oregon
+    ipAllowList: []
